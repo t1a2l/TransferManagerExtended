@@ -529,7 +529,7 @@ namespace TransferManagerCore
             label2.height = 20;
             label2.text = "Warehouses";
 
-            for (int i = 0; i < (int)CustomTransferReason.iLAST_REASON; ++i)
+            for (int i = 0; i <= (int)CustomTransferReason.iLAST_REASON; ++i)
             {
                 CustomTransferReason.Reason material = (CustomTransferReason.Reason)i;
                 if (TransferManagerModes.IsImportRestrictionsSupported(material))
@@ -549,7 +549,7 @@ namespace TransferManagerCore
 
                     if (TransferManagerModes.IsWarehouseMaterial(material))
                     {
-                        UICheckBox? chkWarehouseMaterial = UIMyUtils.AddCheckbox(panelMaterialRestrictions, material.ToString(), UIFonts.SemiBold, 1.0f, !oSettings.IsImportRestricted(material), (index) => OnImportRestrictMaterialWarehouses(material, index));
+                        UICheckBox? chkWarehouseMaterial = UIMyUtils.AddCheckbox(panelMaterialRestrictions, material.ToString(), UIFonts.SemiBold, 1.0f, !oSettings.IsWarehouseImportRestricted(material), (index) => OnImportRestrictMaterialWarehouses(material, index));
                         if (chkWarehouseMaterial is not null)
                         {
                             chkWarehouseMaterial.width = 300;

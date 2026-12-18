@@ -292,12 +292,24 @@ namespace TransferManagerCore.TransferRules
             return ReasonRule.Empty;
         }      
 
+        // Rebuild the rules next time they are used, e.g. once we know if IMSH is running.
+        public static void Reset()
+        {
+            lock (s_dictionaryLock)
+            {
+                s_initNeeded = true;
+            }
+        }
+
         private static void Init()
         {
             if (s_initNeeded)
             {
                 s_initNeeded = false;
                 BuildingRules.Clear();
+                s_districtReasons.Clear();
+                s_buildingReasons.Clear();
+                s_distanceReasons.Clear();
 
                 MainAreaBuildings();
 

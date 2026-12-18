@@ -6,6 +6,7 @@ using TransferManagerCore.CustomManager;
 using ColossalFramework.UI;
 using TransferManagerCore.Settings;
 using TransferManagerCore.UI;
+using TransferManagerCore.TransferRules;
 using ColossalFramework;
 
 namespace TransferManagerCore
@@ -89,6 +90,10 @@ namespace TransferManagerCore
         public override void OnLevelLoaded()
         {
             DependencyUtils.LogPlugins();
+
+            // Set before patches, threads and rules use it
+            IsIndustriesMeetsSunsetHarborRunning = DependencyUtils.IsIndustriesMeetsSunsetHarborRunning();
+            BuildingRuleSets.Reset();
 
             // Check for mod conflicts
             if (ConflictingMods.ConflictingModsFound())
@@ -174,8 +179,6 @@ namespace TransferManagerCore
 
             // Update passenger capacities for spawn patch
             TransportStationAIPatches.UpdatePassengerCapacities();
-
-            IsIndustriesMeetsSunsetHarborRunning = DependencyUtils.IsIndustriesMeetsSunsetHarborRunning();
 
 #if !TRANSFER_MANAGER_EXTENDED
             // We run this if Transfer Manager Extended data detected.

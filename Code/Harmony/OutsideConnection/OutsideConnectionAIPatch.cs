@@ -1164,7 +1164,6 @@ namespace TransferManagerCore
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.LiquidConcentrates, offer2);
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.FishMeal, offer2);
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.FishOil, offer2);
-                    instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.Pork, offer2);
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.ChemicalProducts, offer2);
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.Leather, offer2);
                     instance2.AddIncomingOffer((TransferManager.TransferReason)CustomTransferReason.Reason.FoodProducts, offer2);

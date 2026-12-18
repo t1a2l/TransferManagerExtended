@@ -4,7 +4,7 @@ namespace TransferManagerCore
 {
     public class CustomTransferReason
     {
-        public const int iLAST_REASON = 193;
+        public const int iLAST_REASON = 225; // CriminalMove2, update when adding reasons
 
         public enum Reason
         {
